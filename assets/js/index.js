@@ -1,0 +1,84 @@
+import { decks, getDeckByID } from "./decks.js";
+import { hexToString } from "./colors.js";
+import { renderCarouselView } from "./carousel.js";
+
+const mainEl = document.querySelector(".page__main-content");
+const homeSection = document.querySelector("#home");
+const carouselSection = document.querySelector("#carousel");
+const notFoundSection = document.querySelector("#not-found");
+
+const deckTemplateEl = document.querySelector("#deck-template");
+const deckListEl = document.querySelector(".decks__list");
+
+function renderHomeView() {
+  homeSection.style.display = "block";
+  carouselSection.style.display = "none";
+  notFoundSection.style.display = "none";
+  mainEl.classList.remove("page__main-content_location_carousel");
+
+  function createDeckEl(item) {
+    const deckEl = deckTemplateEl.content.querySelector("li").cloneNode(true);
+
+    const titleEl = deckEl.querySelector(".deck__title");
+    titleEl.textContent = item.name;
+
+    const linkEl = deckEl.querySelector(".deck__link");
+    linkEl.href = `#carousel/${item.id}`;
+
+    const countEl = deckEl.querySelector(".deck__count");
+    countEl.textContent = `${item.cards.length} cards`;
+
+    const colorName = hexToString(item.color);
+    deckEl.classList.remove("deck_color_green");
+    deckEl.classList.add(`deck_color_${colorName}`);
+
+    const deleteBtn = deckEl.querySelector(".deck__delete-btn");
+    deleteBtn.addEventListener("click", () => {
+      deckEl.remove();
+    });
+
+    return deckEl;
+  }
+
+  function renderDeckEl(item) {
+    const deckEl = createDeckEl(item);
+    deckListEl.prepend(deckEl);
+  }
+
+  deckListEl.innerHTML = "";
+  decks.forEach(renderDeckEl);
+}
+
+function renderNotFoundView() {
+  homeSection.style.display = "none";
+  carouselSection.style.display = "none";
+  notFoundSection.style.display = "flex";
+  mainEl.classList.remove("page__main-content_location_carousel");
+}
+
+function router() {
+  const hash = window.location.hash.slice(1) || "home";
+
+  if (hash === "home" || hash === "") {
+    renderHomeView();
+  } else if (hash.startsWith("carousel/")) {
+    const deckId = hash.split("/")[1];
+    const deck = getDeckByID(deckId);
+
+    if (!deck) {
+      renderNotFoundView();
+      return;
+    }
+
+    homeSection.style.display = "none";
+    carouselSection.style.display = "flex";
+    notFoundSection.style.display = "none";
+    mainEl.classList.add("page__main-content_location_carousel");
+    renderCarouselView(deck);
+  } else {
+    renderNotFoundView();
+  }
+}
+
+window.addEventListener("DOMContentLoaded", router);
+window.addEventListener("hashchange", router);

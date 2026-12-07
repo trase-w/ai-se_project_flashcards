@@ -93,6 +93,10 @@
   background-color: #f5d770;
 }
 
+.card_color_white {
+  background-color: #ffffff;
+}
+
 .card__link {
   position: absolute;
   inset: 0;

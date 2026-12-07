@@ -34,6 +34,13 @@ function renderDeckView(deck) {
     flipBtn.addEventListener("click", () => {
       showingQuestion = !showingQuestion;
       cardTitleEl.textContent = showingQuestion ? item.question : item.answer;
+
+      removeColorClasses(cardEl);
+      cardEl.classList.add(
+        showingQuestion
+          ? `card_color_${hexToString(deck.color)}`
+          : "card_color_white",
+      );
     });
 
     deleteBtn.addEventListener("click", () => {

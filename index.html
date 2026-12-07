@@ -38,12 +38,15 @@
       </nav>
     </header>
     <main class="page__main-content">
-      <section class="gallery" id="home">
-        <h2 class="gallery__title">My Decks</h2>
+      <section class="gallery" id="deck-view">
+        <div class="gallery__row">
+          <h2 class="gallery__title"></h2>
+          <button type="button" class="gallery__practice-btn">Practice</button>
+        </div>
         <div class="wrapping-row">
           <ul class="gallery__list wrapping-row__display-contents"></ul>
           <button type="button" class="gallery__new-card-btn">
-            + New Deck
+            + New Card
           </button>
         </div>
       </section>
@@ -80,17 +83,19 @@
     <footer class="footer">
       <p class="footer__text">&copy; 2026 Trase Wright</p>
     </footer>
-
-    <template id="deck-template">
+    <template id="card-template">
       <li class="card card_color_green">
-        <a class="card__link" href="#"></a>
         <h3 class="card__title"></h3>
         <div class="card__row">
-          <p class="card__count"></p>
+          <button
+            type="button"
+            class="card__flip-btn"
+            aria-label="Flip card"
+          ></button>
           <button
             type="button"
             class="card__delete-btn"
-            aria-label="Delete deck"
+            aria-label="Delete card"
           ></button>
         </div>
       </li>

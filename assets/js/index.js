@@ -8,7 +8,7 @@ const carouselSection = document.querySelector("#carousel");
 const notFoundSection = document.querySelector("#not-found");
 
 const deckTemplateEl = document.querySelector("#deck-template");
-const deckListEl = document.querySelector(".decks__list");
+const deckListEl = document.querySelector(".gallery__list");
 
 function renderHomeView() {
   homeSection.style.display = "block";
@@ -19,20 +19,20 @@ function renderHomeView() {
   function createDeckEl(item) {
     const deckEl = deckTemplateEl.content.querySelector("li").cloneNode(true);
 
-    const titleEl = deckEl.querySelector(".deck__title");
+    const titleEl = deckEl.querySelector(".card__title");
     titleEl.textContent = item.name;
 
-    const linkEl = deckEl.querySelector(".deck__link");
+    const linkEl = deckEl.querySelector(".card__link");
     linkEl.href = `#carousel/${item.id}`;
 
-    const countEl = deckEl.querySelector(".deck__count");
+    const countEl = deckEl.querySelector(".card__count");
     countEl.textContent = `${item.cards.length} cards`;
 
     const colorName = hexToString(item.color);
-    deckEl.classList.remove("deck_color_green");
-    deckEl.classList.add(`deck_color_${colorName}`);
+    deckEl.classList.remove("card_color_green");
+    deckEl.classList.add(`card_color_${colorName}`);
 
-    const deleteBtn = deckEl.querySelector(".deck__delete-btn");
+    const deleteBtn = deckEl.querySelector(".card__delete-btn");
     deleteBtn.addEventListener("click", () => {
       deckEl.remove();
     });

@@ -1,0 +1,17 @@
+.not-found {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  text-align: center;
+}
+
+.not-found__status-code {
+  font-size: 4rem;
+  margin: 0;
+}
+
+.not-found__text {
+  font-size: 1.2rem;
+}

@@ -8,6 +8,8 @@ This is my TripleTen project for the AI Software Engineering program. It has a c
 - Move left and right through the cards in a carousel
 - Delete cards you don't need
 - Organize flashcards into decks
+- Open the deck to see the cards
+- A responsive design that works on phones, tablets, and desktop
 
 ## Technologies used
 
@@ -15,3 +17,8 @@ This is my TripleTen project for the AI Software Engineering program. It has a c
 - CSS
 - JavaScript
 - Git and GitHub
+- Responsive design with media queries, Flexbox, and CSS Grid
+
+## Deployed Site
+
+Check out [this site](https://trase-w.github.io/ai-se_project_flashcards) on GitHub Pages.

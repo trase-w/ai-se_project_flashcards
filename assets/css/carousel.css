@@ -11,10 +11,25 @@
   margin: 0 0 32px;
 }
 
-.carousel__row {
-  display: flex;
+.carousel__grid {
+  display: grid;
+  grid-template-areas:
+    "left-btn card right-btn"
+    ". flip-btn .";
   align-items: center;
-  gap: 20px;
+  gap: 24px 20px;
+}
+
+.carousel__card {
+  grid-area: card;
+}
+
+.carousel__btn_type_left {
+  grid-area: left-btn;
+}
+
+.carousel__btn_type_right {
+  grid-area: right-btn;
 }
 
 .carousel__card {
@@ -64,7 +79,8 @@
 }
 
 .carousel__btn_type_flip {
-  margin-top: 24px;
+  grid-area: flip-btn;
+  justify-self: center;
 }
 
 .carousel__btn_type_flip::before {
@@ -113,4 +129,31 @@
 
 .carousel__card_color_white {
   background-color: white;
+}
+
+@media (max-width: 650px) {
+  .carousel__grid {
+    grid-template-areas:
+      "card card card"
+      "left-btn flip-btn right-btn";
+  }
+
+  .carousel__btn_type_left {
+    justify-self: start;
+  }
+
+  .carousel__btn_type_right {
+    justify-self: end;
+  }
+
+  .carousel__grid {
+    width: 100%;
+    max-width: 353px;
+  }
+
+  .carousel__card {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 353 / 420;
+  }
 }

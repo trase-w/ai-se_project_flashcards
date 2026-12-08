@@ -51,6 +51,10 @@
     z-index: 3;
   }
 
+  .page_no-mobile-bar::after {
+    display: none;
+  }
+
   .footer {
     position: fixed;
     bottom: 20px;
@@ -58,5 +62,9 @@
     right: 0;
     padding: 0 20px;
     z-index: 4;
+  }
+
+  .page_no-mobile-bar .footer {
+    position: static;
   }
 }

@@ -4,6 +4,7 @@ import { renderCarouselView } from "./carousel.js";
 import { renderDeckView } from "./deck-view.js";
 
 const mainEl = document.querySelector(".page__main-content");
+const pageEl = document.querySelector(".page");
 const homeSection = document.querySelector("#home");
 const carouselSection = document.querySelector("#carousel");
 const deckViewSection = document.querySelector("#deck-view");
@@ -18,6 +19,7 @@ function renderHomeView() {
   carouselSection.style.display = "none";
   notFoundSection.style.display = "none";
   mainEl.classList.remove("page__main-content_location_carousel");
+  pageEl.classList.remove("page_no-mobile-bar");
 
   function createDeckEl(item) {
     const deckEl = deckTemplateEl.content.querySelector("li").cloneNode(true);
@@ -58,6 +60,7 @@ function renderNotFoundView() {
   carouselSection.style.display = "none";
   notFoundSection.style.display = "flex";
   mainEl.classList.remove("page__main-content_location_carousel");
+  pageEl.classList.add("page_no-mobile-bar");
 }
 
 function router() {
@@ -79,6 +82,7 @@ function router() {
     carouselSection.style.display = "none";
     notFoundSection.style.display = "none";
     mainEl.classList.remove("page__main-content_location_carousel");
+    pageEl.classList.remove("page_no-mobile-bar");
     renderDeckView(deck);
   } else if (hash.startsWith("carousel/")) {
     const deckId = hash.split("/")[1];
@@ -94,6 +98,7 @@ function router() {
     carouselSection.style.display = "flex";
     notFoundSection.style.display = "none";
     mainEl.classList.add("page__main-content_location_carousel");
+    pageEl.classList.add("page_no-mobile-bar");
     renderCarouselView(deck);
   } else {
     renderNotFoundView();

@@ -1,23 +1,42 @@
 @media (max-width: 805px) {
-  .gallery__new-card-btn {
+  .gallery__new-card-btn,
+  .gallery__practice-btn {
     position: fixed;
     padding: 12px 16px 14px;
-    bottom: 12px;
+    bottom: 52px;
     font-size: 18px;
     line-height: 1;
     border-radius: 8px;
     background-color: #1a1a1a;
     color: #fff;
-    width: calc(100% - 40px);
-    max-width: 353px;
     aspect-ratio: auto;
     height: auto;
-    left: 0;
-    right: 0;
     margin: 0 auto;
     z-index: 4;
     justify-content: center;
     font-weight: 500;
+  }
+
+  .gallery__new-card-btn {
+    width: calc(100% - 40px);
+    max-width: 353px;
+    left: 0;
+    right: 0;
+  }
+  .gallery__practice-btn {
+    right: 20px;
+    width: calc(50% - 30px);
+    max-width: 166px;
+  }
+
+  .gallery__new-card-btn_location_deck-view {
+    left: 20px;
+    right: auto;
+    width: calc(50% - 30px);
+    max-width: 166px;
+    margin: 0;
+    background-color: #d9d9d9;
+    color: #1a1a1a80;
   }
 
   .page::after {
@@ -31,13 +50,13 @@
     pointer-events: none;
     z-index: 3;
   }
-}
 
-.footer {
-  position: fixed;
-  bottom: 52px;
-  left: 0;
-  right: 0;
-  padding: 0 20px;
-  z-index: 4;
+  .footer {
+    position: fixed;
+    bottom: 20px;
+    left: 0;
+    right: 0;
+    padding: 0 20px;
+    z-index: 4;
+  }
 }

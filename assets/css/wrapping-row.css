@@ -1,9 +1,11 @@
 .wrapping-row {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
   gap: 18px 20px;
+  grid-template-columns: repeat(auto-fill, minmax(min(325px, 100%), 353px));
 }
 
-.wrapping-row__display-contents {
-  display: contents;
+@media (min-width: 800px) {
+  .wrapping-row {
+    grid-template-columns: repeat(auto-fill, 325px);
+  }
 }

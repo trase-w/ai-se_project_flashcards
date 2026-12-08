@@ -69,9 +69,9 @@
   display: flex;
   border-radius: 20px;
   cursor: pointer;
-  width: 325px;
-  height: 205px;
+  width: 100%;
   border: none;
+  aspect-ratio: 325 / 205;
 }
 
 .gallery__new-card-btn:hover {
@@ -82,4 +82,9 @@
 .gallery__practice-btn:hover {
   background-image: linear-gradient(#ffffff00, #ffffff4d);
   background-blend-mode: overlay;
+}
+@media (max-width: 600px) {
+  .gallery__title {
+    font-size: 32px;
+  }
 }

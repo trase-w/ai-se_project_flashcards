@@ -9,15 +9,18 @@ const homeSection = document.querySelector("#home");
 const carouselSection = document.querySelector("#carousel");
 const deckViewSection = document.querySelector("#deck-view");
 const notFoundSection = document.querySelector("#not-found");
+const newDeckSection = document.querySelector("#new-deck-view");
 
 const deckTemplateEl = document.querySelector("#deck-template");
 const deckListEl = document.querySelector(".gallery__list");
+const newDeckBtn = document.querySelector("#home .gallery__new-card-btn");
 
 function renderHomeView() {
   homeSection.style.display = "block";
   deckViewSection.style.display = "none";
   carouselSection.style.display = "none";
   notFoundSection.style.display = "none";
+  newDeckSection.style.display = "none";
   mainEl.classList.remove("page__main-content_location_carousel");
   pageEl.classList.remove("page_no-mobile-bar");
 
@@ -59,6 +62,18 @@ function renderNotFoundView() {
   deckViewSection.style.display = "none";
   carouselSection.style.display = "none";
   notFoundSection.style.display = "flex";
+  newDeckSection.style.display = "none";
+  mainEl.classList.remove("page__main-content_location_carousel");
+  pageEl.classList.add("page_no-mobile-bar");
+}
+
+function renderNewDeckView() {
+  // 👈 new name
+  homeSection.style.display = "none";
+  deckViewSection.style.display = "none";
+  carouselSection.style.display = "none";
+  notFoundSection.style.display = "none"; // 👈 hide 404
+  newDeckSection.style.display = "block"; // 👈 show new deck
   mainEl.classList.remove("page__main-content_location_carousel");
   pageEl.classList.add("page_no-mobile-bar");
 }
@@ -81,6 +96,7 @@ function router() {
     deckViewSection.style.display = "block";
     carouselSection.style.display = "none";
     notFoundSection.style.display = "none";
+    newDeckSection.style.display = "none";
     mainEl.classList.remove("page__main-content_location_carousel");
     pageEl.classList.remove("page_no-mobile-bar");
     renderDeckView(deck);
@@ -97,13 +113,20 @@ function router() {
     deckViewSection.style.display = "none";
     carouselSection.style.display = "flex";
     notFoundSection.style.display = "none";
+    newDeckSection.style.display = "none";
     mainEl.classList.add("page__main-content_location_carousel");
     pageEl.classList.add("page_no-mobile-bar");
     renderCarouselView(deck);
+  } else if (hash === "new-deck") {
+    renderNewDeckView();
   } else {
     renderNotFoundView();
   }
 }
+
+newDeckBtn.addEventListener("click", () => {
+  window.location.hash = "new-deck";
+});
 
 window.addEventListener("DOMContentLoaded", router);
 window.addEventListener("hashchange", router);

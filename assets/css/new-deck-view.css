@@ -9,6 +9,16 @@
   border: 2px solid rgb(0 0 0 / 0.2);
 }
 
+.new-deck-view__color-input:hover {
+  border: 2px solid rgb(0 0 0 / 0.2);
+  cursor: pointer;
+}
+
+.new-deck-view__color-input:focus {
+  outline: 2px solid #4a90e2;
+  outline-offset: 2px;
+}
+
 .new-deck-view__color-input_color_green {
   background-color: #64d583;
 }

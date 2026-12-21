@@ -2,6 +2,7 @@ import { decks, getDeckByID } from "./decks.js";
 import { hexToString } from "./colors.js";
 import { renderCarouselView } from "./carousel.js";
 import { renderDeckView } from "./deck-view.js";
+import { disableSubmitBtn } from "./new-deck-view.js";
 
 const mainEl = document.querySelector(".page__main-content");
 const pageEl = document.querySelector(".page");
@@ -119,6 +120,7 @@ function router() {
     renderCarouselView(deck);
   } else if (hash === "new-deck") {
     renderNewDeckView();
+    disableSubmitBtn();
   } else {
     renderNotFoundView();
   }

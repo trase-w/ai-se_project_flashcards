@@ -1,3 +1,5 @@
+import { decks } from "./decks.js";
+
 const HEX_DIGITS = /^[0-9a-fA-F]{6}$/;
 const formEl = document.querySelector("#new-deck-form");
 const submitBtn = document.querySelector(".new-deck-view__submit-btn");
@@ -37,3 +39,23 @@ function normalizeColor(color) {
 export function disableSubmitBtn() {
   submitBtn.disabled = false;
 }
+
+function handleNewDeckSubmit(evt) {
+  evt.preventDefault();
+  const formData = new FormData(evt.target);
+  const data = Object.fromEntries(formData.entries());
+  const jsonData = JSON.parse(data["deck-json"]);
+  const color = normalizeColor(data.color);
+  const id = `${slugify(jsonData.name)}-${Date.now()}`;
+
+  decks.push({
+    id,
+    color,
+    name: jsonData.name,
+    cards: jsonData.cards,
+  });
+
+  window.location.hash = "deck/" + id;
+}
+
+formEl.addEventListener("submit", handleNewDeckSubmit);

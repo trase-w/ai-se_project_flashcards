@@ -1,8 +1,9 @@
-import { decks, getDeckByID } from "./decks.js";
+import { getDeckByID, fetchedDecks } from "./decks.js";
 import { hexToString } from "./colors.js";
 import { renderCarouselView } from "./carousel.js";
 import { renderDeckView } from "./deck-view.js";
-import { disableSubmitBtn } from "./new-deck-view.js";
+import { disableSubmitBtn, showError } from "./new-deck-view.js";
+import { getDecks } from "./api.js";
 
 const mainEl = document.querySelector(".page__main-content");
 const pageEl = document.querySelector(".page");
@@ -16,6 +17,35 @@ const deckTemplateEl = document.querySelector("#deck-template");
 const deckListEl = document.querySelector(".gallery__list");
 const newDeckBtn = document.querySelector("#home .gallery__new-card-btn");
 
+function createDeckEl(item) {
+  const deckEl = deckTemplateEl.content.querySelector("li").cloneNode(true);
+
+  const titleEl = deckEl.querySelector(".card__title");
+  titleEl.textContent = item.name;
+
+  const linkEl = deckEl.querySelector(".card__link");
+  linkEl.href = `#deck/${item._id}`;
+
+  const countEl = deckEl.querySelector(".card__count");
+  countEl.textContent = `${item.cards.length} cards`;
+
+  const colorName = hexToString(item.color);
+  deckEl.classList.remove("card_color_green");
+  deckEl.classList.add(`card_color_${colorName}`);
+
+  const deleteBtn = deckEl.querySelector(".card__delete-btn");
+  deleteBtn.addEventListener("click", () => {
+    deckEl.remove();
+  });
+
+  return deckEl;
+}
+
+function renderDeckEl(item) {
+  const deckEl = createDeckEl(item);
+  deckListEl.prepend(deckEl);
+}
+
 function renderHomeView() {
   homeSection.style.display = "block";
   deckViewSection.style.display = "none";
@@ -24,38 +54,6 @@ function renderHomeView() {
   newDeckSection.style.display = "none";
   mainEl.classList.remove("page__main-content_location_carousel");
   pageEl.classList.remove("page_no-mobile-bar");
-
-  function createDeckEl(item) {
-    const deckEl = deckTemplateEl.content.querySelector("li").cloneNode(true);
-
-    const titleEl = deckEl.querySelector(".card__title");
-    titleEl.textContent = item.name;
-
-    const linkEl = deckEl.querySelector(".card__link");
-    linkEl.href = `#deck/${item.id}`;
-
-    const countEl = deckEl.querySelector(".card__count");
-    countEl.textContent = `${item.cards.length} cards`;
-
-    const colorName = hexToString(item.color);
-    deckEl.classList.remove("card_color_green");
-    deckEl.classList.add(`card_color_${colorName}`);
-
-    const deleteBtn = deckEl.querySelector(".card__delete-btn");
-    deleteBtn.addEventListener("click", () => {
-      deckEl.remove();
-    });
-
-    return deckEl;
-  }
-
-  function renderDeckEl(item) {
-    const deckEl = createDeckEl(item);
-    deckListEl.prepend(deckEl);
-  }
-
-  deckListEl.innerHTML = "";
-  decks.forEach(renderDeckEl);
 }
 
 function renderNotFoundView() {
@@ -69,12 +67,11 @@ function renderNotFoundView() {
 }
 
 function renderNewDeckView() {
-  // 👈 new name
   homeSection.style.display = "none";
   deckViewSection.style.display = "none";
   carouselSection.style.display = "none";
-  notFoundSection.style.display = "none"; // 👈 hide 404
-  newDeckSection.style.display = "block"; // 👈 show new deck
+  notFoundSection.style.display = "none";
+  newDeckSection.style.display = "block";
   mainEl.classList.remove("page__main-content_location_carousel");
   pageEl.classList.add("page_no-mobile-bar");
 }
@@ -130,5 +127,19 @@ newDeckBtn.addEventListener("click", () => {
   window.location.hash = "new-deck";
 });
 
-window.addEventListener("DOMContentLoaded", router);
+window.addEventListener("DOMContentLoaded", () => {
+  getDecks()
+    .then((decks) => {
+      deckListEl.innerHTML = "";
+      decks.forEach(renderDeckEl);
+      fetchedDecks.push(...decks);
+    })
+    .catch(() => {
+      showError("Can't fetch decks");
+    })
+    .finally(() => {
+      router();
+    });
+});
+
 window.addEventListener("hashchange", router);

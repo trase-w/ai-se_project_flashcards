@@ -36,5 +36,20 @@ function deleteDeck(deckId) {
     headers,
   }).then(processResponse);
 }
+/**
+ * Creates a new deck in the API.
+ * @param {Object} deck - The new deck's data.
+ * @param {string} deck.name - The deck name.
+ * @param {string} deck.color - The deck color.
+ * @param {Object[]} deck.cards - The deck's cards.
+ * @returns {Promise<Object>} The new deck from the server.
+ */
+function addDeck({ name, color, cards }) {
+  return fetch(`${baseUrl}/decks`, {
+    method: "POST",
+    headers,
+    body: JSON.stringify({ name, color, cards }),
+  }).then(processResponse);
+}
 
-export { getDecks, deleteDeck };
+export { getDecks, deleteDeck, addDeck };

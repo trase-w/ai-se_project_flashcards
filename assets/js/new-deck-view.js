@@ -1,4 +1,5 @@
-import { decks } from "./decks.js";
+import { fetchedDecks } from "./decks.js";
+import { addDeck } from "./api.js";
 const HEX_DIGITS = /^[0-9a-fA-F]{6}$/;
 const formEl = document.querySelector("#new-deck-form");
 const submitBtn = document.querySelector(".new-deck-view__submit-btn");
@@ -105,12 +106,14 @@ function handleNewDeckSubmit(evt) {
     return;
   }
 
-  const color = normalizeColor(data.color);
-  const id = `${slugify(jsonData.name)}-${Date.now()}`;
-
-  decks.push({ id, color, name: jsonData.name, cards: jsonData.cards });
-  window.location.hash = "deck/" + id;
-}
+    addDeck({ name: jsonData.name, color, cards: jsonData.cards })
+    .then((newDeck) => {
+      fetchedDecks.push(newDeck);
+      window.location.hash = "deck/" + newDeck._id;
+    })
+    .catch(() => {
+      showError("Can't create deck");
+    });
 
 formEl.addEventListener("submit", handleNewDeckSubmit);
 

@@ -25,4 +25,16 @@ function getDecks() {
   return fetch(`${baseUrl}/decks`, { headers }).then(processResponse);
 }
 
-export { getDecks };
+/**
+ * Deletes a deck from the API.
+ * @param {string} deckId - The _id of the deck to delete.
+ * @returns {Promise<Object>} The server's response.
+ */
+function deleteDeck(deckId) {
+  return fetch(`${baseUrl}/decks/${deckId}`, {
+    method: "DELETE",
+    headers,
+  }).then(processResponse);
+}
+
+export { getDecks, deleteDeck };

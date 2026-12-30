@@ -3,7 +3,7 @@ import { hexToString } from "./colors.js";
 import { renderCarouselView } from "./carousel.js";
 import { renderDeckView } from "./deck-view.js";
 import { disableSubmitBtn, showError } from "./new-deck-view.js";
-import { getDecks } from "./api.js";
+import { getDecks, deleteDeck } from "./api.js";
 
 const mainEl = document.querySelector(".page__main-content");
 const pageEl = document.querySelector(".page");
@@ -35,7 +35,17 @@ function createDeckEl(item) {
 
   const deleteBtn = deckEl.querySelector(".card__delete-btn");
   deleteBtn.addEventListener("click", () => {
-    deckEl.remove();
+    deleteDeck(item._id)
+      .then(() => {
+        deckEl.remove();
+        const index = fetchedDecks.findIndex((deck) => deck._id === item._id);
+        if (index !== -1) {
+          fetchedDecks.splice(index, 1);
+        }
+      })
+      .catch(() => {
+        showError("Can't delete deck");
+      });
   });
 
   return deckEl;

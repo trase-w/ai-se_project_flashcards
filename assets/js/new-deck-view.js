@@ -61,7 +61,7 @@ function validateName(name) {
  * Shows the error modal with a message.
  * @param {string} message
  */
-function showError(message) {
+export function showError(message) {
   errorMessageEl.textContent = message;
   errorModal.classList.add("modal_visible");
 }

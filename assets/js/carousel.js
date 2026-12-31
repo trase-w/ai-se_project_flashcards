@@ -12,20 +12,44 @@ let currentDeck = null;
 let currentIndex = 0;
 let showingQuestion = true;
 
+/**
+ * Builds the carousel title, like "Basic HTML · 1/10".
+ *
+ * @param {Object} deck - The current deck.
+ * @param {number} index - The index of the current card.
+ * @returns {string} The title text.
+ */
 function getCarouselTitleString(deck, index) {
   return `${deck.name} · ${index + 1}/${deck.cards.length}`;
 }
 
+/**
+ * Disables a carousel button and adds its disabled style.
+ *
+ * @param {HTMLButtonElement} buttonEl - The button to disable.
+ * @returns {void}
+ */
 function disableButton(buttonEl) {
   buttonEl.disabled = true;
   buttonEl.classList.add("carousel__btn_disabled");
 }
 
+/**
+ * Enables a carousel button and removes its disabled style.
+ *
+ * @param {HTMLButtonElement} buttonEl - The button to enable.
+ * @returns {void}
+ */
 function enableButton(buttonEl) {
   buttonEl.disabled = false;
   buttonEl.classList.remove("carousel__btn_disabled");
 }
 
+/**
+ * Turns the left/right arrows on or off, depending on the current card.
+ *
+ * @returns {void}
+ */
 function updateArrowButtons() {
   if (currentIndex === 0) {
     disableButton(leftBtn);
@@ -40,6 +64,11 @@ function updateArrowButtons() {
   }
 }
 
+/**
+ * Shows the current card's question or answer, and updates the title and arrows.
+ *
+ * @returns {void}
+ */
 function updateDisplay() {
   const currentCard = currentDeck.cards[currentIndex];
 
@@ -76,6 +105,15 @@ flipBtn.addEventListener("click", () => {
   updateDisplay();
 });
 
+/**
+ * Starts the carousel at the first card of a deck.
+ *
+ * @param {Object} deck - The deck to practice.
+ * @param {string} deck.name - The deck name.
+ * @param {string} deck.color - The deck color as a hex string.
+ * @param {Object[]} deck.cards - The deck's cards, each with a question and answer.
+ * @returns {void}
+ */
 function renderCarouselView(deck) {
   currentDeck = deck;
   currentIndex = 0;

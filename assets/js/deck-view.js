@@ -14,6 +14,16 @@ practiceBtn.addEventListener("click", () => {
   }
 });
 
+/**
+ * Shows a deck's cards in the deck view, with flip and delete buttons.
+ *
+ * @param {Object} deck - The deck to show.
+ * @param {string} deck._id - The deck's database id.
+ * @param {string} deck.name - The deck name.
+ * @param {string} deck.color - The deck color as a hex string.
+ * @param {Object[]} deck.cards - The deck's cards, each with a question and answer.
+ * @returns {void}
+ */
 function renderDeckView(deck) {
   currentDeck = deck;
   titleEl.textContent = deck.name;

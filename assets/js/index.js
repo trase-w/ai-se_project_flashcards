@@ -18,6 +18,15 @@ const deckTemplateEl = document.querySelector("#deck-template");
 const deckListEl = document.querySelector(".gallery__list");
 const newDeckBtn = document.querySelector("#home .gallery__new-card-btn");
 
+/**
+ * Creates a deck card element from a deck object.
+ * @param {Object} item - The deck data.
+ * @param {string} item._id - The deck's database id.
+ * @param {string} item.name - The deck name.
+ * @param {string} item.color - The deck color as a hex string.
+ * @param {Object[]} item.cards - The deck's cards.
+ * @returns {HTMLLIElement} The finished deck card element.
+ */
 function createDeckEl(item) {
   const deckEl = deckTemplateEl.content.querySelector("li").cloneNode(true);
 
@@ -52,11 +61,18 @@ function createDeckEl(item) {
   return deckEl;
 }
 
+/**
+ * Creates a deck card and adds it to the start of the deck list.
+ * @param {Object} item - The deck data.
+ */
 function renderDeckEl(item) {
   const deckEl = createDeckEl(item);
   deckListEl.prepend(deckEl);
 }
 
+/**
+ * Shows the home view and hides the other views.
+ */
 function renderHomeView() {
   homeSection.style.display = "block";
   deckViewSection.style.display = "none";
@@ -68,6 +84,9 @@ function renderHomeView() {
   pageEl.classList.remove("page_no-mobile-bar");
 }
 
+/**
+ * Shows the 404 view and hides the other views.
+ */
 function renderNotFoundView() {
   homeSection.style.display = "none";
   deckViewSection.style.display = "none";
@@ -79,6 +98,9 @@ function renderNotFoundView() {
   pageEl.classList.add("page_no-mobile-bar");
 }
 
+/**
+ * Shows the new deck view and hides the other views.
+ */
 function renderNewDeckView() {
   homeSection.style.display = "none";
   deckViewSection.style.display = "none";
@@ -90,6 +112,9 @@ function renderNewDeckView() {
   pageEl.classList.add("page_no-mobile-bar");
 }
 
+/**
+ * Shows the about view and hides the other views.
+ */
 function renderAboutView() {
   homeSection.style.display = "none";
   deckViewSection.style.display = "none";
@@ -101,6 +126,9 @@ function renderAboutView() {
   pageEl.classList.add("page_no-mobile-bar");
 }
 
+/**
+ * Reads the URL hash and shows the matching view.
+ */
 function router() {
   const hash = window.location.hash.slice(1) || "home";
 

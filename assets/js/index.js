@@ -2,7 +2,7 @@ import { getDeckByID, fetchedDecks } from "./decks.js";
 import { hexToString } from "./colors.js";
 import { renderCarouselView } from "./carousel.js";
 import { renderDeckView } from "./deck-view.js";
-import { disableSubmitBtn, showError } from "./new-deck-view.js";
+import { disableSubmitBtn, showError } from "./New-deck-view.js";
 import { getDecks, deleteDeck } from "./api.js";
 
 const mainEl = document.querySelector(".page__main-content");

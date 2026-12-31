@@ -9,13 +9,21 @@ This is my TripleTen project for the AI Software Engineering program. It has a c
 - Delete cards you don't need
 - Organize flashcards into decks
 - Open the deck to see the cards
+- Create new decks with a form: pick a color and paste the cards as JSON
+- Form validation that checks the JSON, the deck name, the cards and the color
+- Errors are shown to the user in a pop-up modal
+- Decks are saved in a database through a remote API, so they stay after you reload the page
+- Delete decks from the database
+- An About page that explains how to format a new deck
 - A responsive design that works on phones, tablets, and desktop
 
 ## Technologies used
 
 - HTML
 - CSS
-- JavaScript
+- JavaScript (ES modules)
+- Fetch API for GET, POST and DELETE requests to a remote API
+- JSDoc to document every named function
 - Git and GitHub
 - Responsive design with media queries, Flexbox, and CSS Grid
 

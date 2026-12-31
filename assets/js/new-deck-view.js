@@ -1,5 +1,6 @@
 import { fetchedDecks } from "./decks.js";
 import { addDeck } from "./api.js";
+
 const HEX_DIGITS = /^[0-9a-fA-F]{6}$/;
 const formEl = document.querySelector("#new-deck-form");
 const submitBtn = document.querySelector(".new-deck-view__submit-btn");
@@ -9,22 +10,9 @@ const errorCloseBtn = errorModal.querySelector(".modal__close");
 const errorMessageEl = errorModal.querySelector(".modal__error");
 
 /**
- * Turns a string into a URL-friendly slug.
- * @param {string} str
- * @returns {string}
- */
-function slugify(str) {
-  return str
-    .toLowerCase()
-    .trim()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
-}
-
-/**
  * Checks a color and returns a clean hex color, or the default green.
- * @param {string} color
- * @returns {string}
+ * @param {string} color - The color to check.
+ * @returns {string} A lowercase hex color like "#64d583".
  */
 function normalizeColor(color) {
   if (!color) return "#64d583";
@@ -35,8 +23,8 @@ function normalizeColor(color) {
 
 /**
  * Parses a JSON string. Returns null if it's not valid JSON.
- * @param {string} jsonString
- * @returns {object|null}
+ * @param {string} jsonString - The text to parse.
+ * @returns {Object|null} The parsed object, or null.
  */
 function parseJSON(jsonString) {
   try {
@@ -48,8 +36,8 @@ function parseJSON(jsonString) {
 
 /**
  * Checks that a name is a string between 2 and 80 characters.
- * @param {string} name
- * @returns {string|null}
+ * @param {string} name - The deck name to check.
+ * @returns {string|null} The name if valid, otherwise null.
  */
 function validateName(name) {
   if (typeof name != "string" || name.length < 2 || name.length > 80) {
@@ -60,17 +48,24 @@ function validateName(name) {
 
 /**
  * Shows the error modal with a message.
- * @param {string} message
+ * @param {string} message - The error message to show.
  */
 export function showError(message) {
   errorMessageEl.textContent = message;
   errorModal.classList.add("modal_visible");
 }
 
+/**
+ * Enables the new deck form's submit button.
+ */
 export function disableSubmitBtn() {
   submitBtn.disabled = false;
 }
 
+/**
+ * Validates the new deck form and sends the new deck to the API.
+ * @param {SubmitEvent} evt - The form submit event.
+ */
 function handleNewDeckSubmit(evt) {
   evt.preventDefault();
 
@@ -106,7 +101,9 @@ function handleNewDeckSubmit(evt) {
     return;
   }
 
-    addDeck({ name: jsonData.name, color, cards: jsonData.cards })
+  const color = normalizeColor(data.color);
+
+  addDeck({ name: jsonData.name, color, cards: jsonData.cards })
     .then((newDeck) => {
       fetchedDecks.push(newDeck);
       window.location.hash = "deck/" + newDeck._id;
@@ -114,6 +111,7 @@ function handleNewDeckSubmit(evt) {
     .catch(() => {
       showError("Can't create deck");
     });
+}
 
 formEl.addEventListener("submit", handleNewDeckSubmit);
 

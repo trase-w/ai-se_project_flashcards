@@ -22,13 +22,6 @@
       href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
       rel="stylesheet"
     />
-    <div class="modal" id="error-modal">
-      <div class="modal__content">
-        <h2 class="modal__title">Error</h2>
-        <p class="modal__error"></p>
-        <button class="modal__close" type="button"></button>
-      </div>
-    </div>
 
     <script src="./assets/js/index.js" type="module"></script>
   </head>
@@ -76,6 +69,7 @@
         <h2 class="not-found__status-code">404</h2>
         <p class="not-found__text">Sorry, nothing found!</p>
       </section>
+
       <section class="new-deck-view" id="new-deck-view">
         <h2 class="new-deck-view__title">New Deck</h2>
         <form class="new-deck-view__form" id="new-deck-form">
@@ -156,6 +150,25 @@
           </button>
         </form>
       </section>
+
+      <section class="about" id="about">
+        <h2 class="about__title">About</h2>
+        <p class="about__text">
+          Flashcards helps you study by creating decks of question-and-answer
+          cards. To make a new deck, paste JSON that matches this shape:
+        </p>
+        <pre class="about__code"><code>{
+  "name": "Deck name",
+  "color": "#64d583",
+  "cards": [
+    {
+      "question": "What does HTML stand for?",
+      "answer": "HyperText Markup Language"
+    }
+  ]
+}</code></pre>
+      </section>
+
       <section class="carousel" id="carousel">
         <h2 class="carousel__title"></h2>
         <div class="carousel__grid">
@@ -183,6 +196,15 @@
     <footer class="footer">
       <p class="footer__text">&copy; 2026 Trase Wright</p>
     </footer>
+
+    <div class="modal" id="error-modal">
+      <div class="modal__content">
+        <h2 class="modal__title">Error</h2>
+        <p class="modal__error"></p>
+        <button class="modal__close" type="button"></button>
+      </div>
+    </div>
+
     <template id="deck-template">
       <li class="card card_color_green">
         <a class="card__link" href="#"></a>

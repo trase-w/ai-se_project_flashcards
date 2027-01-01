@@ -33,4 +33,4 @@ Check out [this site](https://trase-w.github.io/ai-se_project_flashcards) on Git
 
 ## Project Pitch Video
 
-Check out [this video](https://drive.google.com/file/d/1V3hGk2BBKds6zAneL9vuImLQTIc5kIqV/view?usp=sharing), where I describe my project and some challenges I faced while building it.
+Check out [this video](https://drive.google.com/file/d/1nvBo9eOn15YOK-foQ-Q2orORDEhgx60A/view?usp=sharing), where I describe my project and some challenges I faced while building it.
